@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustLegal AI | Best Legal Generator for Bloggers 2026</title>
+    
+    <meta name="description" content="AI-Powered Privacy Policy & Terms Generator for 2026. Get GDPR, CCPA, and DPDP compliant documents in seconds. Best for Bloggers and AdSense Approval.">
+    <meta name="keywords" content="Privacy Policy Generator, Terms and Conditions, GDPR, DPDP Act, AdSense Approval Tool, Legal AI, Passive Income">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(15px); }
+        .ad-footer { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            background: rgba(2, 6, 23, 0.95); 
+            border-top: 1px solid #1e293b; 
+            display: flex; 
+            justify-content: center; 
+            padding: 5px 0; 
+            z-index: 1000;
+        }
+        @keyframes scan { 0% {top: 0%} 100% {top: 100%} }
+        .scanner-line { height: 3px; background: #3b82f6; position: absolute; width: 100%; animation: scan 2s infinite linear; box-shadow: 0 0 20px #3b82f6; }
+        body { padding-bottom: 70px; } /* Ad ke liye space */
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-200 min-h-screen">
+    <div id="root"></div>
+
+    <div class="ad-footer">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '0a6e80e9ed25e470cf0e7ff2183df682',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/0a6e80e9ed25e470cf0e7ff2183df682/invoke.js"></script>
+    </div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const API_KEY = "gen-lang-client-0285340531";
+
+        function App() {
+            const [url, setUrl] = useState('');
+            const [company, setCompany] = useState('');
+            const [step, setStep] = useState('home'); 
+            const [currency, setCurrency] = useState('INR');
+            const [aiPolicy, setAiPolicy] = useState('');
+
+            const generateAIPolicy = async () => {
+                if(!url || !company) return alert("Fill all details!");
+                setStep('scanning');
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${API_KEY}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `Generate 200-word privacy policy for ${company} (${url}) with GDPR & India DPDP 2023.` }] }]
+                        })
+                    });
+                    const data = await response.json();
+                    setAiPolicy(data.candidates[0].content.parts[0].text);
+                    setStep('dashboard');
+                } catch (e) { alert("AI Error. Try again."); setStep('home'); }
+            };
+
+            const plans = { INR: { s: "₹", p: "499" }, USD: { s: "$", p: "19" } };
+
+            return (
+                <div className="p-4 md:p-10 pb-20">
+                    {step === 'home' && (
+                        <div className="max-w-4xl mx-auto text-center py-12">
+                            <h1 className="text-5xl md:text-7xl font-black mb-4 bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent italic tracking-tighter">TrustLegal AI</h1>
+                            <p className="text-slate-500 mb-10 tracking-widest uppercase text-xs font-bold">Smart Compliance for Modern Bloggers</p>
+                            
+                            <div className="glass border border-slate-800 p-8 rounded-[40px] shadow-2xl">
+                                <div className="grid md:grid-cols-2 gap-4 mb-6">
+                                    <input className="bg-black/40 border border-slate-700 p-4 rounded-2xl outline-none focus:border-blue-500" placeholder="Blog Name" onChange={(e)=>setCompany(e.target.value)} />
+                                    <input className="bg-black/40 border border-slate-700 p-4 rounded-2xl outline-none focus:border-blue-500" placeholder="URL (https://...)" onChange={(e)=>setUrl(e.target.value)} />
+                                </div>
+                                <button onClick={generateAIPolicy} className="w-full bg-blue-600 hover:bg-blue-500 py-5 rounded-2xl font-black text-xl transition-all shadow-lg shadow-blue-900/40 uppercase">Analyze Now</button>
+                            </div>
+                        </div>
+                    )}
+
+                    {step === 'scanning' && (
+                        <div className="flex flex-col items-center justify-center py-20">
+                            <div className="w-64 h-40 bg-slate-900 rounded-3xl relative overflow-hidden border border-blue-500/30">
+                                <div className="scanner-line"></div>
+                                <div className="absolute inset-0 flex items-center justify-center font-mono text-[10px] text-blue-400 animate-pulse">AUDITING DATA TRACKERS...</div>
+                            </div>
+                        </div>
+                    )}
+
+                    {step === 'dashboard' && (
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid md:grid-cols-3 gap-8">
+                                <div className="md:col-span-2 bg-slate-900/80 p-6 rounded-3xl border border-slate-800 h-fit">
+                                    <h3 className="text-blue-400 font-bold mb-4 uppercase text-[10px] tracking-[4px]">AI Policy Draft</h3>
+                                    <div className="bg-black/50 p-6 rounded-2xl text-slate-300 text-sm font-mono max-h-[350px] overflow-y-auto leading-relaxed">
+                                        {aiPolicy}
+                                    </div>
+                                </div>
+
+                                <div className="space-y-6">
+                                    <div className="bg-gradient-to-br from-indigo-700 to-blue-900 p-8 rounded-[35px] shadow-2xl">
+                                        <div className="flex justify-between items-start mb-4">
+                                            <h3 className="text-xl font-bold italic">Pro Plan</h3>
+                                            <select className="bg-white/10 p-1 rounded text-[10px] font-bold border-none" value={currency} onChange={(e)=>setCurrency(e.target.value)}>
+                                                <option value="INR">INR (₹)</option>
+                                                <option value="USD">USD ($)</option>
+                                            </select>
+                                        </div>
+                                        <p className="text-4xl font-black mb-6">{plans[currency].s}{plans[currency].p}<span className="text-xs font-normal opacity-50">/mo</span></p>
+                                        <button className="w-full bg-white text-blue-900 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all text-sm">UNLOCK FULL DOCS</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
